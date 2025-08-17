@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resturant</title>
+    <link rel="shortcut icon" href="/images/logo.png" type="image/x-icon" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="../css/all.min.css" />
+    <!-- swiper -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <!-- font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/index.css" />
+  </head>
+  <body class="bg-[url('../images/bg.jpg')] bg-center bg-cover bg-fixed">
+    <!-- Navbar -->
+    <nav
+      class="bg-white bg-[url('../images/light-patten.svg')] bg-cover bg-center h-[11vh] xl:w-[90%] w-[95%] flex justify-between items-center rounded-full py-4 px-8 fixed xl:top-[20px] top-[10px] left-1/2 -translate-x-1/2 z-[9999]"
+    >
+      <!-- Logo -->
+      <img src="../images/logo.png" alt="logo" class="w-[100px]" />
+      <!-- Links -->
+      <div id="nav-links" class="hidden md:flex gap-4">
+        <a
+          class="text-lg font-medium hover:text-orange-500 transition-all duration-300"
+          href="/index.html"
+          >Home</a
+        >
+        <a
+          class="text-lg font-medium hover:text-orange-500 transition-all duration-300"
+          href="/pages/products.html"
+          >Menu</a
+        >
+        <a
+          class="text-lg font-medium hover:text-orange-500 transition-all duration-300"
+          href="/pages/products.html"
+          >Offers</a
+        >
+        <a
+          class="text-lg font-medium hover:text-orange-500 transition-all duration-300"
+          href="#"
+          >Contact</a
+        >
+      </div>
+      <!-- Cart / Login -->
+      <div class="flex gap-2 items-center">
+        <!-- Cart -->
+        <a
+          href="./cart.html"
+          id="cart-icon"
+          class="relative block size-12 flex justify-center items-center bg-orange-500 text-white rounded-full hover:bg-orange-600 transition-all duration-300"
+        >
+          <i class="fa-solid fa-cart-shopping"></i>
+
+          <!-- cart count badge -->
+          <span
+            id="cart-count"
+            class="absolute -top-1 -end-1 bg-white text-orange-500 border-2 border-orange-500 text-xs font-bold rounded-full size-5 flex items-center justify-center"
+          >
+            0
+          </span>
+        </a>
+
+        <!-- Create Account Desktop -->
+        <button
+          id="open-modal"
+          class="hidden md:flex h-12 px-4 justify-center items-center bg-orange-500 text-white rounded-full hover:bg-orange-600 transition-all duration-300"
+        >
+          Create Account
+        </button>
+
+        <!-- Burger Button -->
+        <button id="burger-btn" class="block md:hidden text-2xl">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </nav>
+    <!-- Mobile Menu -->
+    <div
+      id="mobile-menu"
+      class="hidden fixed inset-0 bg-black bg-opacity-50 z-[999]"
+    >
+      <div
+        class="overlay flex flex-col gap-4 bg-white rounded-lg shadow-lg py-4 px-6 fixed top-[13vh] left-1/2 -translate-x-1/2 w-[90%]"
+      >
+        <a
+          class="text-lg font-medium hover:text-orange-500 transition-all duration-300"
+          href="/index.html"
+          >Home</a
+        >
+        <a
+          class="text-lg font-medium hover:text-orange-500 transition-all duration-300"
+          href="/pages/products.html"
+          >Menu</a
+        >
+        <a
+          class="text-lg font-medium hover:text-orange-500 transition-all duration-300"
+          href="/pages/products.html"
+          >Offers</a
+        >
+        <a
+          class="text-lg font-medium hover:text-orange-500 transition-all duration-300"
+          href="#"
+          >Contact</a
+        >
+
+        <!-- Create Account Mobile -->
+        <button
+          id="open-modal-mobile"
+          class="w-full h-12 bg-orange-500 text-white rounded-full hover:bg-orange-600 transition-all duration-300"
+        >
+          Create Account
+        </button>
+      </div>
+    </div>
+    <!-- Modal Overlay -->
+    <div
+      id="account-modal"
+      class="hidden fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-[999]"
+    >
+      <div class="bg-white rounded-lg w-[90%] md:w-[500px] p-6 relative">
+        <!-- Close Button -->
+        <button
+          id="close-modal"
+          class="absolute top-3 right-3 text-gray-500 hover:text-red-500 text-xl"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <!-- Modal Content -->
+        <h2 class="text-2xl font-bold mb-4">Create Account</h2>
+
+        <form class="flex flex-col gap-4">
+          <input
+            type="text"
+            placeholder="Full Name"
+            class="border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-orange-500"
+          />
+          <input
+            type="email"
+            placeholder="Email"
+            class="border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-orange-500"
+          />
+          <input
+            type="password"
+            placeholder="Password"
+            class="border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-orange-500"
+          />
+          <button
+            type="submit"
+            class="bg-orange-500 text-white py-2 rounded hover:bg-orange-600 transition-all duration-300"
+          >
+            Sign Up
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- filter section -->
+    <section
+      class="products-filter xl:w-[90%] w-[95%] mx-auto lg:mt-[17vh] mt-[16vh] mb-12"
+    >
+      <!-- grid for filter  -->
+      <div class="grid grid-cols-12 gap-4">
+        <!-- filter panel -->
+        <div class="md:col-span-3 col-span-12 space-y-4">
+          <!-- filter button -->
+          <button
+            id="filter-btn"
+            class="md:hidden h-12 w-full bg-orange-500 text-white font-medium p-2 rounded-full hover:bg-orange-600 transition-all duration-300"
+          >
+            filter products
+          </button>
+
+          <!-- filters -->
+          <div class="space-y-4 max-md:hidden" id="filters">
+            <!-- price filter -->
+            <div
+              class="rounded-3xl bg-white bg-[url('../images/light-patten.svg')] bg-cover bg-center p-6 space-y-2"
+            >
+              <h3 class="text-lg font-bold">Price</h3>
+              <!-- values -->
+              <div class="flex items-center justify-between">
+                <div>
+                  Min:
+                  <span
+                    id="price-min-value"
+                    class="font-semibold text-orange-500"
+                    >20</span
+                  >
+                </div>
+                <div>
+                  Max:
+                  <span
+                    id="price-max-value"
+                    class="font-semibold text-orange-500"
+                    >80</span
+                  >
+                </div>
+              </div>
+
+              <!-- slider -->
+              <div class="relative h-10 select-none">
+                <!-- base track -->
+                <div
+                  class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-2 bg-gray-200 rounded-full"
+                ></div>
+                <!-- highlight -->
+                <div
+                  id="price-range-highlight"
+                  class="absolute top-1/2 -translate-y-1/2 h-2 bg-orange-500 rounded-full"
+                  style="left: 20%; right: 20%"
+                ></div>
+
+                <!-- min input -->
+                <input
+                  id="price-input-min"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="20"
+                  class="absolute inset-0 w-full h-10 appearance-none bg-transparent accent-orange-500"
+                />
+
+                <!-- max input -->
+                <input
+                  id="price-input-max"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="80"
+                  class="absolute inset-0 w-full h-10 appearance-none bg-transparent accent-orange-500"
+                />
+              </div>
+            </div>
+            <!--anthor filters -->
+            <div
+              class="rounded-3xl bg-white bg-[url('../images/light-patten.svg')] bg-cover bg-center p-6 space-y-6"
+            >
+              <!-- category -->
+              <div class="space-y-2">
+                <button
+                  class="accordion-btn flex items-center justify-between w-full"
+                >
+                  <h3 class="text-lg font-bold">Category</h3>
+                  <i
+                    class="fa-solid fa-chevron-down text-xs text-orange-500"
+                  ></i>
+                </button>
+                <div class="accordion-body flex flex-col gap-1">
+                  <label class="flex items-center gap-2">
+                    <input type="checkbox" class="accent-orange-500" />
+                    <span class="text-sm">Pizza</span>
+                  </label>
+                  <label class="flex items-center gap-2">
+                    <input type="checkbox" class="accent-orange-500" />
+                    <span class="text-sm">Burger</span>
+                  </label>
+                  <label class="flex items-center gap-2">
+                    <input type="checkbox" class="accent-orange-500" />
+                    <span class="text-sm">Pasta</span>
+                  </label>
+                  <label class="flex items-center gap-2">
+                    <input type="checkbox" class="accent-orange-500" />
+                    <span class="text-sm">Salad</span>
+                  </label>
+                  <label class="flex items-center gap-2">
+                    <input type="checkbox" class="accent-orange-500" />
+                    <span class="text-sm">Dessert</span>
+                  </label>
+                  <label class="flex items-center gap-2">
+                    <input type="checkbox" class="accent-orange-500" />
+                    <span class="text-sm">Drinks</span>
+                  </label>
+                </div>
+              </div>
+              <!-- souces -->
+              <div class="space-y-2">
+                <button
+                  class="accordion-btn flex items-center justify-between w-full"
+                >
+                  <h3 class="text-lg font-bold">Souces</h3>
+                  <i
+                    class="fa-solid fa-chevron-down text-xs text-orange-500"
+                  ></i>
+                </button>
+                <div class="accordion-body flex flex-col gap-1">
+                  <label class="flex items-center gap-2">
+                    <input type="checkbox" class="accent-orange-500" />
+                    <span class="text-sm">Ranch</span>
+                  </label>
+                  <label class="flex items-center gap-2">
+                    <input type="checkbox" class="accent-orange-500" />
+                    <span class="text-sm">Ketchup</span>
+                  </label>
+                  <label class="flex items-center gap-2">
+                    <input type="checkbox" class="accent-orange-500" />
+                    <span class="text-sm">Mustard</span>
+                  </label>
+                  <label class="flex items-center gap-2">
+                    <input type="checkbox" class="accent-orange-500" />
+                    <span class="text-sm">Barbeque</span>
+                  </label>
+                  <label class="flex items-center gap-2">
+                    <input type="checkbox" class="accent-orange-500" />
+                    <span class="text-sm">Spicy</span>
+                  </label>
+                  <label class="flex items-center gap-2">
+                    <input type="checkbox" class="accent-orange-500" />
+                    <span class="text-sm">Honey</span>
+                  </label>
+                </div>
+              </div>
+              <!-- souces -->
+              <div class="space-y-2">
+                <button
+                  class="accordion-btn flex items-center justify-between w-full"
+                >
+                  <h3 class="text-lg font-bold">Drinks</h3>
+                  <i
+                    class="fa-solid fa-chevron-down text-xs text-orange-500"
+                  ></i>
+                </button>
+                <div class="accordion-body flex flex-col gap-1">
+                  <label class="flex items-center gap-2">
+                    <input type="checkbox" class="accent-orange-500" />
+                    <span class="text-sm">Soft Drinks</span>
+                  </label>
+                  <label class="flex items-center gap-2">
+                    <input type="checkbox" class="accent-orange-500" />
+                    <span class="text-sm">Fizzy Drinks</span>
+                  </label>
+                  <label class="flex items-center gap-2">
+                    <input type="checkbox" class="accent-orange-500" />
+                    <span class="text-sm">Mailk shake</span>
+                  </label>
+                  <label class="flex items-center gap-2">
+                    <input type="checkbox" class="accent-orange-500" />
+                    <span class="text-sm">Water</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- products -->
+        <div
+          class="md:col-span-9 col-span-12 grid grid-col-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
+        >
+          <div
+            class="product-card bg-white bg-[url('../images/light-patten.svg')] bg-cover bg-center p-6 rounded-[4rem] flex flex-col items-center gap-4"
+          >
+            <!-- img -->
+            <img
+              src="../images/hero-img.png"
+              alt="meal"
+              class="size-[200px] object-contain mx-auto"
+            />
+            <!-- content -->
+            <div class="text-center space-y-2">
+              <h3 class="text-2xl font-bold text-2xl text-orange-500 font-bold">
+                Pasta Red Souce
+              </h3>
+              <p class="text-gray-500 text-sm">
+                Lorem, ipsum dolor sit amet consectetur adipisicing.
+              </p>
+              <p class="text-orange-500 font-bold text-2xl">$12.99</p>
+            </div>
+            <!-- buttons-->
+            <div class="flex items-center gap-2">
+              <!-- Add to Cart -->
+              <button
+                class="add-to-cart-btn flex-shrink h-12 bg-orange-500 text-white text-sm font-medium p-2 rounded-full hover:bg-orange-600 transition-all duration-300 flex items-center gap-1"
+              >
+                <i class="fa-solid fa-cart-plus"></i>
+                <span>Add to Cart</span>
+              </button>
+
+              <!-- Details -->
+              <button
+                class="product-detail-btn flex-shrink h-12 bg-orange-500 text-white text-sm font-medium p-2 rounded-full hover:bg-orange-600 transition-all duration-300 flex items-center gap-1"
+              >
+                <i class="fa-solid fa-eye"></i>
+                <span>Detailes</span>
+              </button>
+            </div>
+          </div>
+          <div
+            class="product-card bg-white bg-[url('../images/light-patten.svg')] bg-cover bg-center p-6 rounded-[4rem] flex flex-col items-center gap-4"
+          >
+            <!-- img -->
+            <img
+              src="../images/hero-2.png"
+              alt="meal"
+              class="size-[200px] object-contain mx-auto"
+            />
+            <!-- content -->
+            <div class="text-center space-y-2">
+              <h3 class="text-2xl font-bold text-2xl text-orange-500 font-bold">
+                Cheese Burger
+              </h3>
+              <p class="text-gray-500 text-sm">
+                Lorem, ipsum dolor sit amet consectetur adipisicing.
+              </p>
+              <p class="text-orange-500 font-bold text-2xl">$12.99</p>
+            </div>
+            <!-- buttons-->
+            <div class="flex items-center gap-2">
+              <!-- Add to Cart -->
+              <button
+                class="add-to-cart-btn flex-shrink h-12 bg-orange-500 text-white text-sm font-medium p-2 rounded-full hover:bg-orange-600 transition-all duration-300 flex items-center gap-1"
+              >
+                <i class="fa-solid fa-cart-plus"></i>
+                <span>Add to Cart</span>
+              </button>
+
+              <!-- Details -->
+              <button
+                class="product-detail-btn flex-shrink h-12 bg-orange-500 text-white text-sm font-medium p-2 rounded-full hover:bg-orange-600 transition-all duration-300 flex items-center gap-1"
+              >
+                <i class="fa-solid fa-eye"></i>
+                <span>Detailes</span>
+              </button>
+            </div>
+          </div>
+          <div
+            class="product-card bg-white bg-[url('../images/light-patten.svg')] bg-cover bg-center p-6 rounded-[4rem] flex flex-col items-center gap-4"
+          >
+            <!-- img -->
+            <img
+              src="../images/hero-3.png"
+              alt="meal"
+              class="size-[200px] object-contain mx-auto"
+            />
+            <!-- content -->
+            <div class="text-center space-y-2">
+              <h3 class="text-2xl font-bold text-2xl text-orange-500 font-bold">
+                Pizza Ranch
+              </h3>
+              <p class="text-gray-500 text-sm">
+                Lorem, ipsum dolor sit amet consectetur adipisicing.
+              </p>
+              <p class="text-orange-500 font-bold text-2xl">$12.99</p>
+            </div>
+            <!-- buttons-->
+            <div class="flex items-center gap-2">
+              <!-- Add to Cart -->
+              <button
+                class="add-to-cart-btn flex-shrink h-12 bg-orange-500 text-white text-sm font-medium p-2 rounded-full hover:bg-orange-600 transition-all duration-300 flex items-center gap-1"
+              >
+                <i class="fa-solid fa-cart-plus"></i>
+                <span>Add to Cart</span>
+              </button>
+
+              <!-- Details -->
+              <button
+                class="product-detail-btn flex-shrink h-12 bg-orange-500 text-white text-sm font-medium p-2 rounded-full hover:bg-orange-600 transition-all duration-300 flex items-center gap-1"
+              >
+                <i class="fa-solid fa-eye"></i>
+                <span>Detailes</span>
+              </button>
+            </div>
+          </div>
+          <div
+            class="product-card bg-white bg-[url('../images/light-patten.svg')] bg-cover bg-center p-6 rounded-[4rem] flex flex-col items-center gap-4"
+          >
+            <!-- img -->
+            <img
+              src="../images/salad.png"
+              alt="meal"
+              class="size-[200px] object-contain mx-auto"
+            />
+            <!-- content -->
+            <div class="text-center space-y-2">
+              <h3 class="text-2xl font-bold text-2xl text-orange-500 font-bold">
+                Seazer Salad
+              </h3>
+              <p class="text-gray-500 text-sm">
+                Lorem, ipsum dolor sit amet consectetur adipisicing.
+              </p>
+              <p class="text-orange-500 font-bold text-2xl">$12.99</p>
+            </div>
+            <!-- buttons-->
+            <div class="flex items-center gap-2">
+              <!-- Add to Cart -->
+              <button
+                class="add-to-cart-btn flex-shrink h-12 bg-orange-500 text-white text-sm font-medium p-2 rounded-full hover:bg-orange-600 transition-all duration-300 flex items-center gap-1"
+              >
+                <i class="fa-solid fa-cart-plus"></i>
+                <span>Add to Cart</span>
+              </button>
+
+              <!-- Details -->
+              <button
+                class="product-detail-btn flex-shrink h-12 bg-orange-500 text-white text-sm font-medium p-2 rounded-full hover:bg-orange-600 transition-all duration-300 flex items-center gap-1"
+              >
+                <i class="fa-solid fa-eye"></i>
+                <span>Detailes</span>
+              </button>
+            </div>
+          </div>
+          <div
+            class="product-card bg-white bg-[url('../images/light-patten.svg')] bg-cover bg-center p-6 rounded-[4rem] flex flex-col items-center gap-4"
+          >
+            <!-- img -->
+            <img
+              src="../images/hero-3.png"
+              alt="meal"
+              class="size-[200px] object-contain mx-auto"
+            />
+            <!-- content -->
+            <div class="text-center space-y-2">
+              <h3 class="text-2xl font-bold text-2xl text-orange-500 font-bold">
+                Pizza Barbque
+              </h3>
+              <p class="text-gray-500 text-sm">
+                Lorem, ipsum dolor sit amet consectetur adipisicing.
+              </p>
+              <p class="text-orange-500 font-bold text-2xl">$12.99</p>
+            </div>
+            <!-- buttons-->
+            <div class="flex items-center gap-2">
+              <!-- Add to Cart -->
+              <button
+                class="add-to-cart-btn flex-shrink h-12 bg-orange-500 text-white text-sm font-medium p-2 rounded-full hover:bg-orange-600 transition-all duration-300 flex items-center gap-1"
+              >
+                <i class="fa-solid fa-cart-plus"></i>
+                <span>Add to Cart</span>
+              </button>
+
+              <!-- Details -->
+              <button
+                class="product-detail-btn flex-shrink h-12 bg-orange-500 text-white text-sm font-medium p-2 rounded-full hover:bg-orange-600 transition-all duration-300 flex items-center gap-1"
+              >
+                <i class="fa-solid fa-eye"></i>
+                <span>Detailes</span>
+              </button>
+            </div>
+          </div>
+          <div
+            class="product-card bg-white bg-[url('../images/light-patten.svg')] bg-cover bg-center p-6 rounded-[4rem] flex flex-col items-center gap-4"
+          >
+            <!-- img -->
+            <img
+              src="../images/deserts.png"
+              alt="meal"
+              class="size-[200px] object-contain mx-auto"
+            />
+            <!-- content -->
+            <div class="text-center space-y-2">
+              <h3 class="text-2xl font-bold text-2xl text-orange-500 font-bold">
+                Cheese Cake
+              </h3>
+              <p class="text-gray-500 text-sm">
+                Lorem, ipsum dolor sit amet consectetur adipisicing.
+              </p>
+              <p class="text-orange-500 font-bold text-2xl">$12.99</p>
+            </div>
+            <!-- buttons-->
+            <div class="flex items-center gap-2">
+              <!-- Add to Cart -->
+              <button
+                class="add-to-cart-btn flex-shrink h-12 bg-orange-500 text-white text-sm font-medium p-2 rounded-full hover:bg-orange-600 transition-all duration-300 flex items-center gap-1"
+              >
+                <i class="fa-solid fa-cart-plus"></i>
+                <span>Add to Cart</span>
+              </button>
+
+              <!-- Details -->
+              <button
+                class="product-detail-btn flex-shrink h-12 bg-orange-500 text-white text-sm font-medium p-2 rounded-full hover:bg-orange-600 transition-all duration-300 flex items-center gap-1"
+              >
+                <i class="fa-solid fa-eye"></i>
+                <span>Detailes</span>
+              </button>
+            </div>
+          </div>
+          <div
+            class="product-card bg-white bg-[url('../images/light-patten.svg')] bg-cover bg-center p-6 rounded-[4rem] flex flex-col items-center gap-4"
+          >
+            <!-- img -->
+            <img
+              src="../images/drinks.png"
+              alt="meal"
+              class="size-[200px] object-contain mx-auto"
+            />
+            <!-- content -->
+            <div class="text-center space-y-2">
+              <h3 class="text-2xl font-bold text-2xl text-orange-500 font-bold">
+                Lemon Soda
+              </h3>
+              <p class="text-gray-500 text-sm">
+                Lorem, ipsum dolor sit amet consectetur adipisicing.
+              </p>
+              <p class="text-orange-500 font-bold text-2xl">$12.99</p>
+            </div>
+            <!-- buttons-->
+            <div class="flex items-center gap-2">
+              <!-- Add to Cart -->
+              <button
+                class="add-to-cart-btn flex-shrink h-12 bg-orange-500 text-white text-sm font-medium p-2 rounded-full hover:bg-orange-600 transition-all duration-300 flex items-center gap-1"
+              >
+                <i class="fa-solid fa-cart-plus"></i>
+                <span>Add to Cart</span>
+              </button>
+
+              <!-- Details -->
+              <button
+                class="product-detail-btn flex-shrink h-12 bg-orange-500 text-white text-sm font-medium p-2 rounded-full hover:bg-orange-600 transition-all duration-300 flex items-center gap-1"
+              >
+                <i class="fa-solid fa-eye"></i>
+                <span>Detailes</span>
+              </button>
+            </div>
+          </div>
+          <div
+            class="product-card bg-white bg-[url('../images/light-patten.svg')] bg-cover bg-center p-6 rounded-[4rem] flex flex-col items-center gap-4"
+          >
+            <!-- img -->
+            <img
+              src="../images/coffee.png"
+              alt="meal"
+              class="size-[200px] object-contain mx-auto"
+            />
+            <!-- content -->
+            <div class="text-center space-y-2">
+              <h3 class="text-2xl font-bold text-2xl text-orange-500 font-bold">
+                Cappuccino
+              </h3>
+              <p class="text-gray-500 text-sm">
+                Lorem, ipsum dolor sit amet consectetur adipisicing.
+              </p>
+              <p class="text-orange-500 font-bold text-2xl">$12.99</p>
+            </div>
+            <!-- buttons-->
+            <div class="flex items-center gap-2">
+              <!-- Add to Cart -->
+              <button
+                class="add-to-cart-btn flex-shrink h-12 bg-orange-500 text-white text-sm font-medium p-2 rounded-full hover:bg-orange-600 transition-all duration-300 flex items-center gap-1"
+              >
+                <i class="fa-solid fa-cart-plus"></i>
+                <span>Add to Cart</span>
+              </button>
+
+              <!-- Details -->
+              <button
+                class="product-detail-btn flex-shrink h-12 bg-orange-500 text-white text-sm font-medium p-2 rounded-full hover:bg-orange-600 transition-all duration-300 flex items-center gap-1"
+              >
+                <i class="fa-solid fa-eye"></i>
+                <span>Detailes</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- product details modal -->
+    <div
+      id="product-modal"
+      class="fixed inset-0 bg-black bg-opacity-50 flex items-start justify-center hidden z-[9999] overflow-auto pt-8 max-lg:py-12"
+    >
+      <div class="bg-white rounded-3xl p-8 w-[90%] lg:w-[70%] relative">
+        <button
+          id="close-product-modal"
+          class="absolute top-4 right-4 text-gray-500 hover:text-gray-800 text-2xl"
+        >
+          <i class="fa-solid fa-xmark text-gray-500 hover:text-orange-500"></i>
+        </button>
+        <div
+          id="modal-content"
+          class="flex lg:flex-row flex-col items-center gap-4"
+        >
+          <!-- ==== Image Gallery ==== -->
+          <div class="w-full lg:w-1/2">
+            <!-- Main Image -->
+            <div class="mb-4">
+              <img
+                src="../images/hero-img.png"
+                alt="product"
+                id="Product-img"
+                class="w-full h-[300px] lg:h-[400px] object-contain"
+              />
+            </div>
+            <!-- Swiper Thumbnails -->
+            <div class="swiper productSwiper">
+              <div class="swiper-wrapper">
+                <div class="swiper-slide rounded-md p-2 bg-gray-500/20">
+                  <img
+                    src="../images/hero-img.png"
+                    class="product-thumb w-full md:h-[80px] h-[50px] object-contain cursor-pointer"
+                  />
+                </div>
+                <div class="swiper-slide rounded-md p-2 bg-gray-500/20">
+                  <img
+                    src="../images/hero-2.png"
+                    class="product-thumb w-full md:h-[80px] h-[50px] object-contain cursor-pointer"
+                  />
+                </div>
+                <div class="swiper-slide rounded-md p-2 bg-gray-500/20">
+                  <img
+                    src="../images/hero-3.png"
+                    class="product-thumb w-full md:h-[80px] h-[50px] object-contain cursor-pointer"
+                  />
+                </div>
+                <div class="swiper-slide rounded-md p-2 bg-gray-500/20">
+                  <img
+                    src="../images/salad.png"
+                    class="product-thumb w-full md:h-[80px] h-[50px] object-contain cursor-pointer"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- content -->
+          <div class="space-y-4">
+            <!-- detailes -->
+            <div class="space-y-2">
+              <!-- title -->
+              <h3 class="text-2xl font-bold text-2xl text-orange-500 font-bold">
+                Pasta Red Souce
+              </h3>
+              <!-- description -->
+              <p class="text-gray-500 text-sm font-medium">
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                Praesentium, pariatur qui? Quo dolorem nulla, porro at fugiat
+                ipsa, sapiente eos quidem laboriosam amet voluptas earum impedit
+                temporibus in! Quas ab nam explicabo labore fuga nemo omnis
+                aspernatur, id sunt ipsum excepturi dicta, similique est commodi
+                recusandae minus repellendus eaque aperiam?
+              </p>
+              <!-- category -->
+              <div class="flex items-center gap-2 w-fit">
+                <img
+                  src="../images/hero-img.png"
+                  alt="categ"
+                  class="size-[35px] object-contain mx-auto w-fit drop-shadow-lg"
+                />
+                <h3 class="text-lg font-bold">Pasta</h3>
+              </div>
+            </div>
+            <!-- customization -->
+            <div>
+              <h2 class="text-lg font-bold text-orange-500">
+                Custom your order
+              </h2>
+              <form class="flex items-start gap-12">
+                <!-- size -->
+                <div>
+                  <h3 class="font-bold">Size</h3>
+                  <div class="flex items-center gap-2">
+                    <input
+                      type="radio"
+                      id="sm"
+                      name="size"
+                      class="accent-orange-500"
+                    />
+                    <label for="sm">Small</label>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <input
+                      type="radio"
+                      id="md"
+                      name="size"
+                      class="accent-orange-500"
+                    />
+                    <label for="md">Medium</label>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <input
+                      type="radio"
+                      id="lg"
+                      name="size"
+                      class="accent-orange-500"
+                    />
+                    <label for="lg">Large</label>
+                  </div>
+                </div>
+                <!-- souce -->
+                <div>
+                  <h3 class="font-bold">Souce</h3>
+                  <div class="flex items-center gap-2">
+                    <input
+                      type="radio"
+                      id="red"
+                      name="souce"
+                      class="accent-orange-500"
+                    />
+                    <label for="red">Red</label>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <input
+                      type="radio"
+                      id="white"
+                      name="souce"
+                      class="accent-orange-500"
+                    />
+                    <label for="white">White</label>
+                  </div>
+                </div>
+                <!-- cheese -->
+                <div>
+                  <h3 class="font-bold">Cheese</h3>
+                  <div class="flex items-center gap-2">
+                    <input
+                      type="radio"
+                      id="yes"
+                      name="cheese"
+                      class="accent-orange-500"
+                    />
+                    <label for="yes">Yes</label>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <input
+                      type="radio"
+                      id="no"
+                      name="cheese"
+                      class="accent-orange-500"
+                    />
+                    <label for="no">No</label>
+                  </div>
+                </div>
+              </form>
+            </div>
+            <!-- price -->
+            <p class="text-orange-500 font-bold text-2xl">$12.99</p>
+            <!-- button-->
+            <div class="flex items-center gap-2">
+              <button
+                id="add-to-cart-btn"
+                class="h-12 bg-orange-500 text-white lg:text-lg py-2 px-4 rounded-full hover:bg-orange-600 transition-all duration-300 flex items-center gap-2"
+              >
+                <i class="fa-solid fa-cart-plus"></i>
+                <span>Add to Cart</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- footer -->
+    <footer
+      class="xl:w-[90%] w-[95%] mx-auto mt-12 mb-8 bg-white bg-[url('../images/light-patten.svg')] bg-cover bg-center p-8 rounded-[4rem]"
+    >
+      <!-- upper part -->
+      <div
+        class="flex max-lg:flex-wrap items-start max-md:justify-center gap-4 lg:gap-8"
+      >
+        <!-- about us  -->
+        <div class="lg:w-1/3 w-full space-y-4">
+          <!-- logo -->
+          <img
+            src="../images/logo.png"
+            alt="logo"
+            class="w-1/3 object-contain max-lg:mx-auto"
+          />
+          <!-- socials -->
+          <div class="flex items-center gap-2 max-lg:justify-center">
+            <a
+              href="#"
+              class="text-white size-10 flex justify-center items-center bg-orange-500 text-white rounded-full hover:bg-orange-600 transition-all duration-300"
+            >
+              <i class="fa-brands fa-facebook-f"></i>
+            </a>
+            <a
+              href="#"
+              class="text-white size-10 flex justify-center items-center bg-orange-500 text-white rounded-full hover:bg-orange-600 transition-all duration-300"
+            >
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a
+              href="#"
+              class="text-white size-10 flex justify-center items-center bg-orange-500 text-white rounded-full hover:bg-orange-600 transition-all duration-300"
+            >
+              <i class="fa-brands fa-tiktok"></i>
+            </a>
+            <a
+              href="#"
+              class="text-white size-10 flex justify-center items-center bg-orange-500 text-white rounded-full hover:bg-orange-600 transition-all duration-300"
+            >
+              <i class="fa-brands fa-twitter"></i>
+            </a>
+          </div>
+          <!-- description -->
+          <p
+            class="text-gray-500 text-sm font-medium leading-loose max-lg:text-center"
+          >
+            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Dolor sint
+            placeat reprehenderit cumque possimus corporis aliquam iure libero.
+          </p>
+        </div>
+
+        <!-- quick links + working hours + newsletter container -->
+        <div class="flex flex-col md:flex-row md:gap-8 gap-4 md:flex-1">
+          <!-- quick links -->
+          <div class="space-y-4 flex-shrink-0">
+            <h3 class="text-2xl font-bold text-orange-500">Quick Links</h3>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="/index.html"
+                  class="text-gray-500 font-medium hover:text-orange-500 transition-all duration-300"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a
+                  href="/pages/products.html"
+                  class="text-gray-500 font-medium hover:text-orange-500 transition-all duration-300"
+                  >Menu</a
+                >
+              </li>
+              <li>
+                <a
+                  href="/pages/products.html"
+                  class="text-gray-500 font-medium hover:text-orange-500 transition-all duration-300"
+                  >Offers</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-500 font-medium hover:text-orange-500 transition-all duration-300"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- working hours -->
+          <div class="space-y-4 flex-shrink-0">
+            <h3 class="text-2xl font-bold text-orange-500">Working Hours</h3>
+            <ul class="space-y-2">
+              <li>
+                <div
+                  class="text-gray-500 font-medium hover:text-orange-500 transition-all duration-300"
+                >
+                  Sun: 8:00am - 10:00pm
+                </div>
+              </li>
+              <li>
+                <div
+                  class="text-gray-500 font-medium hover:text-orange-500 transition-all duration-300"
+                >
+                  Mon: 8:00am - 11:00pm
+                </div>
+              </li>
+              <li>
+                <div
+                  class="text-gray-500 font-medium hover:text-orange-500 transition-all duration-300"
+                >
+                  Tue: 8:00am - 11:00pm
+                </div>
+              </li>
+              <li>
+                <div
+                  class="text-gray-500 font-medium hover:text-orange-500 transition-all duration-300"
+                >
+                  Wed: 8:00am - 11:00pm
+                </div>
+              </li>
+              <li>
+                <div
+                  class="text-gray-500 font-medium hover:text-orange-500 transition-all duration-300"
+                >
+                  Thu: 8:00am - 11:00pm
+                </div>
+              </li>
+              <li>
+                <div
+                  class="bg-orange-500 text-white font-medium hover:bg-orange-600 transition-all duration-300 p-2 rounded-md"
+                >
+                  Fri: 8:00am - 11:00pm
+                </div>
+              </li>
+              <li>
+                <div
+                  class="text-gray-500 font-medium hover:text-orange-500 transition-all duration-300"
+                >
+                  Sat: 8:00am - 11:00pm
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- newsletter -->
+          <div class="space-y-4">
+            <h3 class="text-2xl font-bold text-orange-500">Newsletter</h3>
+            <p
+              class="text-gray-500 font-medium hover:text-orange-500 transition-all duration-300"
+            >
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam,
+              quod.
+            </p>
+            <form class="flex items-center gap-2">
+              <input
+                type="email"
+                placeholder="Enter your email"
+                class="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:border-orange-500"
+              />
+              <button
+                type="submit"
+                class="bg-orange-500 text-white font-medium hover:bg-orange-600 transition-all duration-300 p-2 rounded-md"
+              >
+                Subscribe
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+      <!-- lower part -->
+      <div
+        class="border-t border-gray-200 pt-6 mt-6 text-sm font-medium text-center"
+      >
+        <p>
+          Copyright &copy; 2025 - All Rights Reserved by
+          <a
+            href="#"
+            class="hover:underline transition-all duration-300 text-orange-500 font-bold"
+            >Subcode</a
+          >
+        </p>
+      </div>
+    </footer>
+    <!-- swiper -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <!-- custom JS -->
+    <script src="../js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,45 @@
+*,
+*:before,
+*:after{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: "Poppins",sans-serif;
+}
+.swiper-pagination-bullet {
+  background-color: gray;
+  opacity: 0.7;
+}
+
+.swiper-pagination-bullet-active {
+  background-color: #ea580c;
+}
+
+.flying-ball {
+  position: fixed;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #ea580c;
+  z-index: 9999;
+  transition: transform 0.7s ease-in-out;
+}
+
+/* range price */
+/* Remove default styles */
+input[type="range"] {
+  pointer-events: none; /* disables clicks on track */
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  pointer-events: all; /* enable thumb dragging */
+  position: relative;
+  z-index: 2;
+}
+
+input[type="range"]::-moz-range-thumb {
+  pointer-events: all;
+  position: relative;
+  z-index: 2;
+}
+

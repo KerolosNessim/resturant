@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resturant</title>
+    <link rel="shortcut icon" href="/images/logo.png" type="image/x-icon" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="../css/all.min.css" />
+    <!-- swiper -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <!-- font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/index.css" />
+  </head>
+  <body class="bg-[url('../images/bg.jpg')] bg-center bg-cover bg-fixed">
+    <!-- Navbar -->
+    <nav
+      class="bg-white bg-[url('../images/light-patten.svg')] bg-cover bg-center h-[11vh] xl:w-[90%] w-[95%] flex justify-between items-center rounded-full py-4 px-8 fixed xl:top-[20px] top-[10px] left-1/2 -translate-x-1/2 z-[9999]"
+    >
+      <!-- Logo -->
+      <img src="../images/logo.png" alt="logo" class="w-[100px]" />
+      <!-- Links -->
+      <div id="nav-links" class="hidden md:flex gap-4">
+        <a
+          class="text-lg font-medium hover:text-orange-500 transition-all duration-300"
+          href="/index.html"
+          >Home</a
+        >
+        <a
+          class="text-lg font-medium hover:text-orange-500 transition-all duration-300"
+          href="/pages/products.html"
+          >Menu</a
+        >
+        <a
+          class="text-lg font-medium hover:text-orange-500 transition-all duration-300"
+          href="/pages/products.html"
+          >Offers</a
+        >
+        <a
+          class="text-lg font-medium hover:text-orange-500 transition-all duration-300"
+          href="#"
+          >Contact</a
+        >
+      </div>
+      <!-- Cart / Login -->
+      <div class="flex gap-2 items-center">
+        <!-- Cart -->
+        <a
+          href="./pages/cart.html"
+          id="cart-icon"
+          class="relative block size-12 flex justify-center items-center bg-orange-500 text-white rounded-full hover:bg-orange-600 transition-all duration-300"
+        >
+          <i class="fa-solid fa-cart-shopping"></i>
+
+          <!-- cart count badge -->
+          <span
+            id="cart-count"
+            class="absolute -top-1 -end-1 bg-white text-orange-500 border-2 border-orange-500 text-xs font-bold rounded-full size-5 flex items-center justify-center"
+          >
+            0
+          </span>
+        </a>
+
+        <!-- Create Account Desktop -->
+        <button
+          id="open-modal"
+          class="hidden md:flex h-12 px-4 justify-center items-center bg-orange-500 text-white rounded-full hover:bg-orange-600 transition-all duration-300"
+        >
+          Create Account
+        </button>
+
+        <!-- Burger Button -->
+        <button id="burger-btn" class="block md:hidden text-2xl">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </nav>
+    <!-- Mobile Menu -->
+    <div
+      id="mobile-menu"
+      class="hidden fixed inset-0 bg-black bg-opacity-50 z-[999]"
+    >
+      <div
+        class="overlay flex flex-col gap-4 bg-white rounded-lg shadow-lg py-4 px-6 fixed top-[13vh] left-1/2 -translate-x-1/2 w-[90%]"
+      >
+        <a
+          class="text-lg font-medium hover:text-orange-500 transition-all duration-300"
+          href="/index.html"
+          >Home</a
+        >
+        <a
+          class="text-lg font-medium hover:text-orange-500 transition-all duration-300"
+          href="/pages/products.html"
+          >Menu</a
+        >
+        <a
+          class="text-lg font-medium hover:text-orange-500 transition-all duration-300"
+          href="/pages/products.html"
+          >Offers</a
+        >
+        <a
+          class="text-lg font-medium hover:text-orange-500 transition-all duration-300"
+          href="#"
+          >Contact</a
+        >
+
+        <!-- Create Account Mobile -->
+        <button
+          id="open-modal-mobile"
+          class="w-full h-12 bg-orange-500 text-white rounded-full hover:bg-orange-600 transition-all duration-300"
+        >
+          Create Account
+        </button>
+      </div>
+    </div>
+    <!-- Modal Overlay -->
+    <div
+      id="account-modal"
+      class="hidden fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-[999]"
+    >
+      <div class="bg-white rounded-lg w-[90%] md:w-[500px] p-6 relative">
+        <!-- Close Button -->
+        <button
+          id="close-modal"
+          class="absolute top-3 right-3 text-gray-500 hover:text-red-500 text-xl"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <!-- Modal Content -->
+        <h2 class="text-2xl font-bold mb-4">Create Account</h2>
+
+        <form class="flex flex-col gap-4">
+          <input
+            type="text"
+            placeholder="Full Name"
+            class="border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-orange-500"
+          />
+          <input
+            type="email"
+            placeholder="Email"
+            class="border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-orange-500"
+          />
+          <input
+            type="password"
+            placeholder="Password"
+            class="border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-orange-500"
+          />
+          <button
+            type="submit"
+            class="bg-orange-500 text-white py-2 rounded hover:bg-orange-600 transition-all duration-300"
+          >
+            Sign Up
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- filter section -->
+    <section
+      class="products-filter xl:w-[90%] w-[95%] mx-auto lg:mt-[17vh] mt-[16vh] mb-12"
+    >
+      <!-- grid for cart details  -->
+      <div class="grid grid-cols-12 gap-4">
+        <!-- ditals panel -->
+        <div class="md:col-span-4 col-span-12 space-y-4">
+          <!-- cobon code -->
+          <div
+            class="bg-white bg-[url('../images/light-patten.svg')] bg-cover bg-center p-6 rounded-[3rem] space-y-4"
+          >
+            <p class="text-orange-500 text-xl font-bold">
+              Have a Cobon Code <span class="text-black">?</span>
+            </p>
+            <div class="flex items-center gap-2">
+              <input
+                type="text"
+                placeholder="Cobon Code"
+                class="ps-4 bg-transparent w-full h-10 border-2 border-orange-300 rounded-full focus:outline-orange-500 focus:border-orange-500"
+              />
+              <button
+                class="w-1/3 h-10 bg-orange-500 text-white rounded-full hover:bg-orange-600 transition-all duration-300"
+              >
+                Apply
+              </button>
+            </div>
+          </div>
+          <!-- detailes -->
+          <div
+            class="bg-white bg-[url('../images/light-patten.svg')] bg-cover bg-center p-6 rounded-[3rem] space-y-4"
+          >
+            <ul class="space-y-4">
+              <li class="flex justify-between">
+                <p class="text-lg font-bold">Subtotal:</p>
+                <p class="text-orange-500 font-bold">$12.99</p>
+              </li>
+              <li class="flex justify-between">
+                <p class="text-lg font-bold">shipping:</p>
+                <p class="text-orange-500 font-bold">$2,99</p>
+              </li>
+              <li class="flex justify-between">
+                <p class="text-lg font-bold">Discount:</p>
+                <p class="text-orange-500 font-bold">$0,00</p>
+              </li>
+              <li class="border-b border-orange-300"></li>
+              <li class="flex justify-between">
+                <p class="text-lg text-orange-500 font-bold">Total:</p>
+                <p class="font-bold">$15.99</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- products -->
+        <div
+          id="cart-container"
+          class="md:col-span-8 col-span-12 grid grid-col-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
+        ></div>
+      </div>
+    </section>
+
+    <!-- footer -->
+    <footer
+      class="xl:w-[90%] w-[95%] mx-auto mt-12 mb-8 bg-white bg-[url('../images/light-patten.svg')] bg-cover bg-center p-8 rounded-[4rem]"
+    >
+      <!-- upper part -->
+      <div
+        class="flex max-lg:flex-wrap items-start max-md:justify-center gap-4 lg:gap-8"
+      >
+        <!-- about us  -->
+        <div class="lg:w-1/3 w-full space-y-4">
+          <!-- logo -->
+          <img
+            src="../images/logo.png"
+            alt="logo"
+            class="w-1/3 object-contain max-lg:mx-auto"
+          />
+          <!-- socials -->
+          <div class="flex items-center gap-2 max-lg:justify-center">
+            <a
+              href="#"
+              class="text-white size-10 flex justify-center items-center bg-orange-500 text-white rounded-full hover:bg-orange-600 transition-all duration-300"
+            >
+              <i class="fa-brands fa-facebook-f"></i>
+            </a>
+            <a
+              href="#"
+              class="text-white size-10 flex justify-center items-center bg-orange-500 text-white rounded-full hover:bg-orange-600 transition-all duration-300"
+            >
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a
+              href="#"
+              class="text-white size-10 flex justify-center items-center bg-orange-500 text-white rounded-full hover:bg-orange-600 transition-all duration-300"
+            >
+              <i class="fa-brands fa-tiktok"></i>
+            </a>
+            <a
+              href="#"
+              class="text-white size-10 flex justify-center items-center bg-orange-500 text-white rounded-full hover:bg-orange-600 transition-all duration-300"
+            >
+              <i class="fa-brands fa-twitter"></i>
+            </a>
+          </div>
+          <!-- description -->
+          <p
+            class="text-gray-500 text-sm font-medium leading-loose max-lg:text-center"
+          >
+            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Dolor sint
+            placeat reprehenderit cumque possimus corporis aliquam iure libero.
+          </p>
+        </div>
+
+        <!-- quick links + working hours + newsletter container -->
+        <div class="flex flex-col md:flex-row md:gap-8 gap-4 md:flex-1">
+          <!-- quick links -->
+          <div class="space-y-4 flex-shrink-0">
+            <h3 class="text-2xl font-bold text-orange-500">Quick Links</h3>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="/index.html"
+                  class="text-gray-500 font-medium hover:text-orange-500 transition-all duration-300"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a
+                  href="/pages/products.html"
+                  class="text-gray-500 font-medium hover:text-orange-500 transition-all duration-300"
+                  >Menu</a
+                >
+              </li>
+              <li>
+                <a
+                  href="/pages/products.html"
+                  class="text-gray-500 font-medium hover:text-orange-500 transition-all duration-300"
+                  >Offers</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-500 font-medium hover:text-orange-500 transition-all duration-300"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- working hours -->
+          <div class="space-y-4 flex-shrink-0">
+            <h3 class="text-2xl font-bold text-orange-500">Working Hours</h3>
+            <ul class="space-y-2">
+              <li>
+                <div
+                  class="text-gray-500 font-medium hover:text-orange-500 transition-all duration-300"
+                >
+                  Sun: 8:00am - 10:00pm
+                </div>
+              </li>
+              <li>
+                <div
+                  class="text-gray-500 font-medium hover:text-orange-500 transition-all duration-300"
+                >
+                  Mon: 8:00am - 11:00pm
+                </div>
+              </li>
+              <li>
+                <div
+                  class="text-gray-500 font-medium hover:text-orange-500 transition-all duration-300"
+                >
+                  Tue: 8:00am - 11:00pm
+                </div>
+              </li>
+              <li>
+                <div
+                  class="text-gray-500 font-medium hover:text-orange-500 transition-all duration-300"
+                >
+                  Wed: 8:00am - 11:00pm
+                </div>
+              </li>
+              <li>
+                <div
+                  class="text-gray-500 font-medium hover:text-orange-500 transition-all duration-300"
+                >
+                  Thu: 8:00am - 11:00pm
+                </div>
+              </li>
+              <li>
+                <div
+                  class="bg-orange-500 text-white font-medium hover:bg-orange-600 transition-all duration-300 p-2 rounded-md"
+                >
+                  Fri: 8:00am - 11:00pm
+                </div>
+              </li>
+              <li>
+                <div
+                  class="text-gray-500 font-medium hover:text-orange-500 transition-all duration-300"
+                >
+                  Sat: 8:00am - 11:00pm
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- newsletter -->
+          <div class="space-y-4">
+            <h3 class="text-2xl font-bold text-orange-500">Newsletter</h3>
+            <p
+              class="text-gray-500 font-medium hover:text-orange-500 transition-all duration-300"
+            >
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam,
+              quod.
+            </p>
+            <form class="flex items-center gap-2">
+              <input
+                type="email"
+                placeholder="Enter your email"
+                class="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:border-orange-500"
+              />
+              <button
+                type="submit"
+                class="bg-orange-500 text-white font-medium hover:bg-orange-600 transition-all duration-300 p-2 rounded-md"
+              >
+                Subscribe
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+      <!-- lower part -->
+      <div
+        class="border-t border-gray-200 pt-6 mt-6 text-sm font-medium text-center"
+      >
+        <p>
+          Copyright &copy; 2025 - All Rights Reserved by
+          <a
+            href="#"
+            class="hover:underline transition-all duration-300 text-orange-500 font-bold"
+            >Subcode</a
+          >
+        </p>
+      </div>
+    </footer>
+    <!-- swiper -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <!-- custom JS -->
+    <script src="../js/main.js"></script>
+  </body>
+</html>
